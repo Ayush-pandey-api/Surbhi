@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Months of Us 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #e8506a;
+    --blush: #f7c5ce;
+    --deep: #1a0a10;
+    --cream: #fdf0f3;
+    --gold: #c9976a;
+    --petal: #f9d7dd;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-trail {
+    width: 30px; height: 30px;
+    border: 1px solid rgba(232,80,106,0.4);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+  }
+
+  /* ---- HERO ---- */
+  #hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, #3d0c1a 0%, #1a0a10 60%),
+                radial-gradient(ellipse at 70% 70%, #2a0d18 0%, transparent 60%);
+  }
+
+  /* Floating petals */
+  .petals-container {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    width: 10px; height: 14px;
+    background: radial-gradient(ellipse, var(--blush), var(--rose));
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg) scale(0.8); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(720deg) scale(0.4); opacity: 0; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 14vw, 11rem);
+    font-weight: 700;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #f9d7dd 0%, #e8506a 40%, #c9976a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  .hero-nick {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    color: var(--blush);
+    margin-top: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+
+  .hero-counter {
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.4s forwards;
+  }
+
+  .counter-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--rose);
+    line-height: 1;
+  }
+  .counter-label {
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 2s forwards;
+    color: rgba(249,215,221,0.5);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: var(--rose);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+    color: var(--petal);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 5rem auto;
+    max-width: 600px;
+    padding: 0 2rem;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--rose), transparent); }
+  .divider-heart { font-size: 1.5rem; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  /* ---- TIMELINE ---- */
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -2.85rem;
+    top: 0.4rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 12px var(--rose);
+  }
+  .timeline-month {
+    font-family: 'Dancing Script', cursive;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-text {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(253,240,243,0.85);
+  }
+
+  /* ---- REASONS GRID ---- */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .reason-card {
+    background: rgba(232,80,106,0.06);
+    border: 1px solid rgba(232,80,106,0.15);
+    border-radius: 16px;
+    padding: 1.8rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .reason-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reason-card:hover {
+    background: rgba(232,80,106,0.12);
+    border-color: rgba(232,80,106,0.4);
+    transform: translateY(-4px);
+  }
+  .reason-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at center, rgba(232,80,106,0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .reason-card:hover::before { opacity: 1; }
+  .reason-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .reason-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--petal);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  .reason-body {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(253,240,243,0.7);
+    font-weight: 300;
+  }
+
+  /* ---- BIG LETTER ---- */
+  .letter-box {
+    background: rgba(201,151,106,0.06);
+    border: 1px solid rgba(201,151,106,0.2);
+    border-radius: 24px;
+    padding: clamp(2rem, 6vw, 4rem);
+    position: relative;
+  }
+  .letter-box::before {
+    content: '❝';
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: rgba(232,80,106,0.15);
+    position: absolute;
+    top: -1rem; left: 1.5rem;
+    line-height: 1;
+  }
+  .letter-text {
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    line-height: 1.9;
+    font-weight: 300;
+    color: rgba(253,240,243,0.85);
+    font-style: italic;
+  }
+  .letter-sign {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--rose);
+    margin-top: 2rem;
+    display: block;
+    text-align: right;
+  }
+
+  /* ---- FINAL SECTION ---- */
+  #finale {
+    text-align: center;
+    padding: 8rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .finale-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(232,80,106,0.12) 0%, transparent 70%);
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  .finale-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    font-weight: 700;
+    font-style: italic;
+    background: linear-gradient(135deg, #f9d7dd, #e8506a, #c9976a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .finale-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    color: var(--blush);
+    position: relative;
+  }
+
+  /* Stars bg */
+  .stars {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.5); }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .reasons-grid { grid-template-columns: 1fr; }
+    .timeline { padding-left: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating Petals -->
+<div class="petals-container" id="petals"></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">✨ 10 Months of Pure Magic ✨</p>
+  <h1 class="hero-name">Surbhi</h1>
+  <p class="hero-nick">meri pyaari Bauaaaa 🌸</p>
+  <div class="hero-counter">
+    <div class="counter-num">10</div>
+    <div class="counter-label">Months Together &nbsp;·&nbsp; Countless Memories</div>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll karo</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-heart">🌹</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- JOURNEY -->
+<section id="journey" style="position:relative;z-index:1;">
+  <span class="section-label">✦ Our Story</span>
+  <h2 class="section-title">10 Mahine,<br><em>Hazaaro Waqt</em></h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-month">Month 1 — The Beginning</div>
+      <div class="timeline-text">Pehli baar jab tujhse baat ki, pata hi nahi tha ki yeh shuruwaat itni khaas hogi. Har message ka intezaar rehta tha, har "hey" pe dil thoda aur dhadkne lagta tha. 💌</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-month">Month 3 — Growing Closer</div>
+      <div class="timeline-text">Raat ko ghanton ki baatein, hasna, ladna, aur phir maafi maangna. Tujhe samajhne laga tha, aur tu meri favorite baat ban gayi thi duniya ki. 🌙</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-month">Month 6 — Half a Year</div>
+      <div class="timeline-text">6 mahine. Itna sochte the kya hoga, aur yahan hain hum — abhi bhi ek doosre ke saath. Teri aadat ho gayi thi mujhe, theek us chai ki tarah jo subah chahiye hoti hai. ☕</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-month">Month 10 — Right Here, Right Now</div>
+      <div class="timeline-text">Aur aaj, 10 mahine baad, tu abhi bhi meri sabse pyaari insaan hai. Bauaaaa — tu sirf mera time nahi, tu mera favorite feeling hai. 🌸</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-heart">💖</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- REASONS -->
+<section id="reasons" style="position:relative;z-index:1;">
+  <span class="section-label">✦ Why You're Everything</span>
+  <h2 class="section-title">Teri <em>10 Khaasiyatein</em><br>Jo Dil Churati Hain</h2>
+
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <span class="reason-icon">😂</span>
+      <div class="reason-title">Teri Hassi</div>
+      <div class="reason-body">Jab tu hansti hai to mujhe lagta hai duniya mein koi problem hi nahi. Teri hassi seriously illegal honi chahiye.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🎤</span>
+      <div class="reason-title">Tera Drama</div>
+      <div class="reason-body">Tune kabhi kisi baat ko underreact nahi kiya. Har cheez full filmi — aur main hamesha front row mein rehna chahta hoon.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🌙</span>
+      <div class="reason-title">Raaton Ki Baatein</div>
+      <div class="reason-body">2 baje bhi agar koi mujhse baat karna chahta ho to sirf tu ho. Teri neend kurbaan karna best investment hai meri zindagi ki.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🤝</span>
+      <div class="reason-title">Teri Care</div>
+      <div class="reason-body">Tu takleef mein bhi doosron ko sochti hai. Teri woh aadat — mujhe tujhpe proud karne par majboor karti hai roz.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🌸</span>
+      <div class="reason-title">"Bauaaaa" Wali Vibe</div>
+      <div class="reason-body">Sirf ek nickname hai, lekin isme saari dunya hai. Bauaaaa = home. Simple.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">💪</span>
+      <div class="reason-title">Teri Himmat</div>
+      <div class="reason-body">Tu kitni bhi mushkil mein ho, girne nahi deti apne aap ko. Yeh dekh ke mujhe bhi strength milti hai.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">✨</span>
+      <div class="reason-title">Teri Anokhi Duniya</div>
+      <div class="reason-body">Tera perspective, teri soch, tera jhagadna, teri manana — sab ek dum original. Duplicate nahi hogi tu kabhi.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🥺</span>
+      <div class="reason-title">Woh "Sorry" Wali Aadatein</div>
+      <div class="reason-body">Jab tu sorry bolti hai, aankhein jhukake — tab main teri saari galtiyan ek second mein bhool jaata hoon. It's unfair but I love it.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🔮</span>
+      <div class="reason-title">Tu Future Mein Bhi Hai</div>
+      <div class="reason-body">Sochta hoon aage ki life ke baare mein, aur hariyaali mein tera chehra hi dikhta hai. Shukar hai.</div>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">❤️‍🔥</span>
+      <div class="reason-title">Bas... Tu Hai</div>
+      <div class="reason-body">Koi reason dena zaroori nahi. Teri existence hi kaafi hai mujhe khush rehne ke liye. Full stop.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-heart">💌</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- LETTER -->
+<section id="letter" style="position:relative;z-index:1;">
+  <span class="section-label">✦ Dil Se</span>
+  <h2 class="section-title">Ek <em>Chhoti Si</em> Baat</h2>
+
+  <div class="letter-box">
+    <p class="letter-text">
+      Meri pyaari Surbhi — meri Bauaaaa,<br><br>
+
+      10 mahine. Yeh number sunne mein chhota lagta hai, lekin in 10 mahinon mein kitna kuch hua hai — hasna, rona, ladna, banaana, doosre ko samajhna, apne aap ko samajhna — sab tumhare saath hi hua.<br><br>
+
+      Main honestly nahi jaanta tha ki koi itna naturally hi meri zindagi ka hissa ban sakta hai. Par tu ban gayi. Tere bina ek din bhi weird lagta hai.<br><br>
+
+      Teri "Bauaaaa" wali vibe, teri childish conversations, teri serious baat karne ki aadat, teri unconditional presence — yeh sab milake ek aisi duniya banaate hain jisme main roz rehna chahta hoon.<br><br>
+
+      10 mahine sirf shuruwaat hai. Aage aur bahut saari yaadein banana hai, aur haan — aur bahut jhagadna bhi hai. 😄<br><br>
+
+      Happy 10 Months, Surbhi. Tujhse pyar hai. ❤️
+    </p>
+    <span class="letter-sign">— Tera wala 💕</span>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section id="finale" style="position:relative;z-index:1;">
+  <div class="finale-glow"></div>
+  <div class="finale-big">Happy<br>10 Months 🌸</div>
+  <p class="finale-sub">Surbhi aka Bauaaaa — forever my favourite chaos 💖</p>
+</section>
+
+<script>
+// Custom Cursor
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx - 6 + 'px'; cursor.style.top = my - 6 + 'px';
+  tx += (mx - tx) * 0.12; ty += (my - ty) * 0.12;
+  trail.style.left = tx - 15 + 'px'; trail.style.top = ty - 15 + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+// Stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*5}s`;
+  starsEl.appendChild(s);
+}
+
+// Petals
+const petalsEl = document.getElementById('petals');
+function spawnPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (6 + Math.random() * 8) + 's';
+  p.style.animationDelay = Math.random() * 2 + 's';
+  p.style.width = (8 + Math.random() * 10) + 'px';
+  p.style.height = (10 + Math.random() * 12) + 'px';
+  petalsEl.appendChild(p);
+  setTimeout(() => p.remove(), 16000);
+}
+setInterval(spawnPetal, 600);
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), e.target.dataset.delay || 0);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.timeline-item').forEach((el, i) => {
+  el.dataset.delay = i * 150;
+  observer.observe(el);
+});
+document.querySelectorAll('.reason-card').forEach((el, i) => {
+  el.dataset.delay = i * 80;
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
